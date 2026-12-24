@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>GorillaMenu</AssemblyName>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <GameDir Condition="'$(GameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Gorilla Tag</GameDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="src\**\*.cs" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(StubDll)' == ''">
+    <Reference Include="$(GameDir)\BepInEx\core\BepInEx.dll" Private="false" />
+    <Reference Include="$(GameDir)\Gorilla Tag_Data\Managed\UnityEngine*.dll" Private="false" />
+    <Reference Include="$(GameDir)\Gorilla Tag_Data\Managed\Unity.InputSystem.dll" Private="false" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(StubDll)' != ''">
+    <Reference Include="$(StubDll)" Private="false" />
+  </ItemGroup>
+  <Target Name="CheckGame" BeforeTargets="ResolveAssemblyReferences" Condition="'$(StubDll)' == ''">
+    <Error Condition="!Exists('$(GameDir)\BepInEx\core\BepInEx.dll')" Text="BepInEx not found in '$(GameDir)'. Install BepInEx 5, or edit GameDir in build.bat." />
+  </Target>
+</Project>
